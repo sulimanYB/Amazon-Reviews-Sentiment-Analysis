@@ -1,7 +1,7 @@
-pandas
-numpy
-matplotlib
-seaborn
-sklearn
-nltk
-wordcloud
+ipykernel==7.4.0
+matplotlib==3.11.2
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+seaborn==0.13.2
+wordcloud==1.9.6
