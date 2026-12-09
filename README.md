@@ -17,17 +17,19 @@ The dataset is approximately balanced between the two sentiment classes.
 
 - Exploratory data analysis and word cloud visualisation.
 - Review length feature engineering.
+- Data quality checks for missing values, duplicate reviews and conflicting labels.
 - Stratified 80/20 train-test split.
 - TF-IDF feature extraction using unigrams and bigrams.
 - Numerical feature scaling using StandardScaler.
 - Logistic regression with five-fold cross-validation and hyperparameter tuning.
 
-Feature transformation and classification are combined in a scikit-learn pipeline to prevent data leakage during cross-validation.
+Feature transformation and classification are combined in a scikit-learn pipeline to prevent preprocessing leakage during cross-validation.
 
 ## Results
 
 | Metric | Score |
 |---|---:|
+| Best regularisation parameter (C) | 1 |
 | Cross-validation accuracy | 86.85% |
 | Test accuracy | 85.80% |
 | Macro precision | 0.8580 |
@@ -36,6 +38,8 @@ Feature transformation and classification are combined in a scikit-learn pipelin
 | ROC-AUC | 0.9296 |
 
 The model achieved similar performance across both sentiment classes.
+The small difference between cross-validation and test accuracy
+suggests good generalisation.
 
 ### Confusion Matrix
 
@@ -61,15 +65,16 @@ Amazon-Reviews-Sentiment-Analysis/
 
 ## Installation
 
-Create and activate a Conda environment:
+From the project root directory, create and activate a Conda environment:
 
-```bash
+```powershell
 conda create -n amazon-sentiment python=3.11 -y
 conda activate amazon-sentiment
 pip install -r requirements.txt
 ```
 
-Open and run `notebooks/amazon_sentiment_analysis.ipynb`.
+Open the project in VS Code, select `amazon-sentiment` as the notebook
+kernel and run `notebooks/amazon_sentiment_analysis.ipynb`.
 
 ## Technologies
 
